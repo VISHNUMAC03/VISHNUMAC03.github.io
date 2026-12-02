@@ -6,7 +6,8 @@
   <title>Vishnu Madhav Machineni · Data Engineering Enthusiast</title>
   <meta name="description" content="Vishnu Madhav Machineni is a data engineering enthusiast in Trier, Germany who builds reliable ETL/ELT pipelines with Python, SQL, Spark and AWS/Azure. Actively looking for full-time roles in data engineering.">
   <meta name="author" content="Vishnu Madhav Machineni">
-  <meta name="theme-color" content="#0a0e17">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://vishnumac03.github.io/">
 
@@ -19,16 +20,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261121b">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202">
 
   <script>
-    // apply the saved or system theme before first paint
+    // mark JS as available and apply the saved theme before first paint
     (function () {
-      var t = null;
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", t);
+      d.setAttribute("data-theme", t === "light" ? "light" : "dark");
     })();
   </script>
   <script type="application/ld+json">
@@ -47,34 +48,38 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <!-- custom cursor (only shown for fine pointers without reduced motion) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span class="cursor-ring__label" id="cursor-label"></span></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <div class="nav__inner container">
-      <a class="logo" href="#top" aria-label="Back to top">
-        <span class="logo__mark">VM</span><span class="logo__dot">.</span>
+      <a class="logo" href="#top" aria-label="Back to top" data-magnetic>
+        <span class="logo__mark">VM</span><span class="logo__sup">©26</span>
       </a>
       <nav class="nav__links" id="nav-links" aria-label="Primary">
-        <a href="#latest">Latest</a>
-        <a href="#about">About</a>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#playground">Playground</a>
-        <a href="#contact">Contact</a>
+        <a href="#latest" class="roll"><span>Latest</span></a>
+        <a href="#about" class="roll"><span>About</span></a>
+        <a href="#pipeline" class="roll"><span>Pipeline</span></a>
+        <a href="#experience" class="roll"><span>Experience</span></a>
+        <a href="#projects" class="roll"><span>Projects</span></a>
+        <a href="#playground" class="roll"><span>Playground</span></a>
+        <a href="#contact" class="roll"><span>Contact</span></a>
       </nav>
       <div class="nav__actions">
-        <button class="icon-btn" id="palette-btn" type="button" aria-label="Open command palette" title="Command palette (Ctrl+K)">
+        <p class="nav__clock mono" aria-label="Local time in Trier"><span id="clock">--:--</span> Trier</p>
+        <button class="icon-btn" id="palette-btn" type="button" aria-label="Open command palette" title="Command palette (Ctrl+K)" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.7 4.7 1.4-1.4-4.7-4.7A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-          <kbd>Ctrl K</kbd>
         </button>
-        <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle light and dark theme">
-          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5h0v3m0 14v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M2 12h3m14 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Invert colours" title="Invert colours" data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z"/></svg>
         </button>
-        <a class="btn btn--small btn--primary nav__hire" href="#contact">Hire me</a>
+        <a class="btn btn--small btn--solid nav__hire" href="#contact" data-magnetic><span class="btn__label">Hire me</span></a>
         <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span><span></span>
+          <span></span><span></span>
         </button>
       </div>
     </div>
@@ -82,50 +87,53 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top">
+    <section class="hero" id="top" aria-label="Introduction">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container hero__grid">
-        <div class="hero__copy">
+      <div class="container hero__inner">
+        <div class="hero__top">
           <a class="status" href="#contact">
-            <span class="status__dot"></span>
+            <span class="status__dot" aria-hidden="true"></span>
             Data engineering enthusiast · Actively looking for full-time roles
           </a>
-          <p class="hero__hello">Hi, I'm Vishnu 👋</p>
-          <h1 class="hero__name">Vishnu Madhav <span class="grad">Machineni</span></h1>
-          <p class="hero__role" aria-live="polite">
-            <span class="mono">&gt;</span> <span id="typed">Data Engineering Enthusiast</span><span class="caret" aria-hidden="true"></span>
-          </p>
-          <p class="hero__lead">
-            I build reliable data pipelines that turn raw, messy data into clean, analytics-ready tables,
-            with Python, SQL, Spark and the cloud. Based in Trier, Germany.
-          </p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#projects">See my pipelines</a>
-            <a class="btn btn--ghost" href="#contact">Let's talk</a>
-            <button class="btn btn--ghost" type="button" data-action="print">Résumé (PDF)</button>
+          <p class="hero__hello mono">Hi, I'm Vishnu</p>
+        </div>
+
+        <h1 class="hero__name" id="hero-name" aria-label="Vishnu Madhav Machineni">
+          <span class="hero__line" data-kinetic>Vishnu</span>
+          <span class="hero__line hero__line--indent"><em class="hero__tag" aria-hidden="true">data engineering enthusiast —</em><span data-kinetic>Madhav</span></span>
+          <span class="hero__line" data-kinetic>Machineni</span>
+        </h1>
+
+        <div class="hero__bottom">
+          <div class="hero__copy">
+            <p class="hero__role mono" aria-live="polite">
+              <span aria-hidden="true">&gt;</span> <span id="typed">Data Engineering Enthusiast</span><span class="caret" aria-hidden="true"></span>
+            </p>
+            <p class="hero__lead">
+              I build reliable data pipelines that turn raw, messy data into clean, analytics-ready tables,
+              with Python, SQL, Spark and the cloud. Based in Trier, Germany.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--solid" href="#projects" data-magnetic><span class="btn__label">See my pipelines</span></a>
+              <a class="btn" href="#contact" data-magnetic><span class="btn__label">Let's talk</span></a>
+              <button class="btn" type="button" data-action="print" data-magnetic><span class="btn__label">Résumé (PDF)</span></button>
+            </div>
           </div>
           <ul class="hero__meta">
-            <li><span class="mono">📍</span> Trier, Germany</li>
-            <li><span class="mono">🎓</span> M.Sc. Data Science · Universität Trier</li>
-            <li><span class="mono">💼</span> 27 months industry experience</li>
-            <li><a class="hero__new" href="#latest"><span class="mono">✦</span> New: Warehouse cost, measured →</a></li>
+            <li><span class="mono">Based</span>Trier, Germany</li>
+            <li><span class="mono">Study</span>M.Sc. Data Science · Universität Trier</li>
+            <li><span class="mono">Work</span>27 months industry experience</li>
+            <li><a class="link-arrow" href="#latest"><span class="mono">New</span>Warehouse cost, measured <i aria-hidden="true">→</i></a></li>
           </ul>
-        </div>
-        <div class="hero__visual">
-          <div class="avatar">
-            <div class="avatar__ring"></div>
+          <figure class="hero__portrait" data-tilt data-cursor="Hello">
             <picture>
               <source srcset="assets/img/vishnu.webp" type="image/webp">
               <img src="assets/img/vishnu.jpg" alt="Portrait of Vishnu Madhav Machineni" width="440" height="440">
             </picture>
-            <span class="orbit orbit--1">SQL</span>
-            <span class="orbit orbit--2">Spark</span>
-            <span class="orbit orbit--3">AWS</span>
-            <span class="orbit orbit--4">Python</span>
-          </div>
+            <figcaption class="mono">VM · Trier, DE</figcaption>
+          </figure>
         </div>
       </div>
-      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
     </section>
 
     <!-- MARQUEE -->
@@ -134,20 +142,20 @@
     <!-- LATEST PROJECT -->
     <section class="section section--latest" id="latest" aria-labelledby="latest-title">
       <div class="container">
-        <article class="card card--glow spotlight reveal" id="spotlight"></article>
+        <article class="spotlight" id="spotlight"></article>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section" id="about">
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">01 · About</p>
-          <h2>From raw rows to <span class="grad">trusted numbers</span></h2>
+        <header class="section__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">01</span>About</p>
+          <h2 id="about-title" data-split>From raw rows to <em>trusted numbers</em></h2>
         </header>
-        <div class="about reveal">
-          <div class="about__text">
-            <p id="about-summary"></p>
+        <div class="about">
+          <p class="about__statement" id="about-summary" data-scrub></p>
+          <div class="about__side reveal">
             <p>
               At GroupUP Solutions I automated data workflows handling 10K+ records a day, built REST APIs that keep
               systems in sync and tuned SQL behind dashboards used by 5K+ people. At Becton, Dickinson and Company I
@@ -155,22 +163,22 @@
               my M.Sc. in Data Science in Germany.
             </p>
             <div class="looking">
-              <p class="looking__title"><span class="status__dot"></span> Open to full-time roles as</p>
+              <p class="looking__title mono"><span class="status__dot" aria-hidden="true"></span> Open to full-time roles as</p>
               <ul class="chips" id="looking-for"></ul>
             </div>
           </div>
-          <div class="stats" id="stats"></div>
         </div>
+        <div class="stats reveal" id="stats"></div>
       </div>
     </section>
 
     <!-- PIPELINE -->
-    <section class="section section--alt" id="pipeline">
+    <section class="section section--alt" id="pipeline" aria-labelledby="pipeline-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">02 · How I work</p>
-          <h2>Click through how I <span class="grad">build a pipeline</span></h2>
-          <p class="section__sub">Every stage below comes from a project I've built. Pick a stage to see the tools and a real example.</p>
+        <header class="section__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">02</span>How I work</p>
+          <h2 id="pipeline-title" data-split>Click through how I <em>build a pipeline</em></h2>
+          <p class="section__sub reveal">Every stage below comes from a project I've built. Pick a stage to see the tools and a real example.</p>
         </header>
         <div class="pipe reveal">
           <div class="pipe__stages" id="pipe-stages" role="tablist" aria-label="Pipeline stages"></div>
@@ -180,73 +188,75 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">03 · Journey</p>
-          <h2>Experience &amp; <span class="grad">education</span></h2>
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">03</span>Journey</p>
+            <h2 id="experience-title" data-split>Experience &amp; <em>education</em></h2>
+          </div>
+          <div class="tabs reveal" role="tablist" aria-label="Journey">
+            <button class="tab is-active" role="tab" aria-selected="true" aria-controls="timeline" data-tab="work" type="button" data-magnetic>Work</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="timeline" data-tab="edu" type="button" data-magnetic>Education</button>
+          </div>
         </header>
-        <div class="tabs reveal" role="tablist" aria-label="Journey">
-          <button class="tab is-active" role="tab" aria-selected="true" data-tab="work" type="button">Work</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="edu" type="button">Education</button>
-        </div>
-        <ol class="timeline" id="timeline"></ol>
+        <ol class="timeline" id="timeline" role="tabpanel"></ol>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section class="section section--alt" id="projects">
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">04 · Projects</p>
-          <h2>Pipelines I've <span class="grad">shipped</span></h2>
-          <p class="section__sub">Open any card to see the problem, what I built, the data flow and the stack.</p>
+        <header class="section__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">04</span>Projects</p>
+          <h2 id="projects-title" data-split>Pipelines I've <em>shipped</em></h2>
+          <p class="section__sub reveal">Open any project to see the problem, what I built, the data flow and the stack.</p>
         </header>
         <div class="filters reveal" id="project-filters" role="group" aria-label="Filter projects"></div>
-        <div class="projects" id="projects-grid"></div>
+        <ol class="projects" id="projects-grid"></ol>
       </div>
+      <div class="proj-preview" id="proj-preview" aria-hidden="true"><div class="proj-preview__inner" id="proj-preview-inner"></div></div>
     </section>
 
     <!-- PLAYGROUND -->
-    <section class="section" id="playground">
+    <section class="section" id="playground" aria-labelledby="playground-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">05 · Playground</p>
-          <h2>Query my résumé <span class="grad">with SQL</span></h2>
-          <p class="section__sub">A tiny SQL engine running in your browser. Try a query below, or type <code>help</code>.</p>
+        <header class="section__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">05</span>Playground</p>
+          <h2 id="playground-title" data-split>Query my résumé <em>with SQL</em></h2>
+          <p class="section__sub reveal">A tiny SQL engine running in your browser. Try a query below, or type <code>help</code>.</p>
         </header>
         <div class="console reveal">
           <div class="console__bar">
-            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-            <span class="console__title">vishnu@portfolio: ~/resume.db</span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="console__title mono">vishnu@portfolio: ~/resume.db</span>
           </div>
           <div class="console__examples" id="sql-examples"></div>
-          <div class="console__out" id="console-out" aria-live="polite"></div>
+          <div class="console__out" id="console-out" aria-live="polite" data-lenis-prevent></div>
           <form class="console__in" id="console-form" autocomplete="off">
             <label for="console-input" class="mono prompt">sql&gt;</label>
-            <input id="console-input" type="text" spellcheck="false" placeholder="SELECT name, level FROM skills WHERE category = 'Cloud'" aria-label="SQL query or command">
-            <button class="btn btn--small btn--primary" type="submit">Run</button>
+            <input id="console-input" type="text" spellcheck="false" placeholder="SELECT name, level FROM skills WHERE category = 'Cloud'">
+            <button class="btn btn--small btn--solid" type="submit" data-magnetic><span class="btn__label">Run</span></button>
           </form>
         </div>
       </div>
     </section>
 
     <!-- BEYOND -->
-    <section class="section section--alt" id="beyond">
+    <section class="section section--alt" id="beyond" aria-labelledby="beyond-title">
       <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">06 · Beyond the pipeline</p>
-          <h2>Team player, <span class="grad">on and off stage</span></h2>
+        <header class="section__head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">06</span>Beyond the pipeline</p>
+          <h2 id="beyond-title" data-split>Team player, <em>on and off stage</em></h2>
         </header>
-        <div class="beyond reveal">
-          <article class="card card--glow beyond__dance">
-            <p class="beyond__emoji" aria-hidden="true">💃🏽</p>
+        <div class="beyond">
+          <article class="beyond__lead reveal">
             <h3 id="lead-title"></h3>
-            <p class="muted" id="lead-dates"></p>
+            <p class="mono muted" id="lead-dates"></p>
             <p id="lead-text"></p>
             <ul class="awards" id="awards"></ul>
           </article>
-          <article class="card beyond__langs">
+          <article class="beyond__langs reveal">
             <h3>Languages</h3>
             <ul class="langs" id="langs"></ul>
           </article>
@@ -255,29 +265,30 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact">
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact reveal">
-          <div class="contact__copy">
-            <p class="eyebrow">07 · Contact</p>
-            <h2>Hiring for a <span class="grad">data role?</span></h2>
+        <p class="eyebrow reveal"><span class="eyebrow__num">07</span>Contact</p>
+        <h2 class="contact__title" id="contact-title" data-split>Hiring for a <em>data role?</em></h2>
+        <div class="contact">
+          <div class="contact__copy reveal">
             <p class="contact__lead">
               I'm a data engineering enthusiast actively looking for a <strong>full-time role</strong>. If your team needs someone who
               builds tested, well-documented pipelines and cares about data quality, let's talk.
             </p>
+            <a class="orb" id="orb" href="mailto:vishnumachineni03@gmail.com" data-magnetic data-magnetic-strength="0.45"><span class="btn__label">Email<br>me</span></a>
             <div class="contact__quick">
               <button class="copy" type="button" id="copy-email" aria-label="Copy email address">
                 <span class="mono" id="email-text">vishnumachineni03@gmail.com</span>
-                <span class="copy__hint">Copy</span>
+                <span class="copy__hint mono">Copy</span>
               </button>
               <div class="socials" id="socials"></div>
             </div>
           </div>
-          <form class="contact__form card" id="contact-form">
-            <label>Your name<input name="name" required autocomplete="name"></label>
-            <label>Company<input name="company" autocomplete="organization"></label>
-            <label>Message<textarea name="message" rows="4" required placeholder="Hi Vishnu, we have a full-time data role..."></textarea></label>
-            <button class="btn btn--primary" type="submit">Open in my email app</button>
+          <form class="contact__form reveal" id="contact-form">
+            <label><span class="mono">01 · Your name</span><input name="name" required autocomplete="name"></label>
+            <label><span class="mono">02 · Company</span><input name="company" autocomplete="organization"></label>
+            <label><span class="mono">03 · Message</span><textarea name="message" rows="4" required placeholder="Hi Vishnu, we have a full-time data role..."></textarea></label>
+            <button class="btn btn--solid" type="submit" data-magnetic><span class="btn__label">Open in my email app</span></button>
             <p class="form-note muted">This opens your email app with the message filled in. Nothing is stored on this site.</p>
           </form>
         </div>
@@ -286,21 +297,24 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span id="year">2026</span> Vishnu Madhav Machineni · Built from scratch with HTML, CSS and JavaScript.</p>
-      <a href="#top" class="muted">Back to top ↑</a>
+    <div class="container">
+      <p class="footer__word" aria-hidden="true">Vishnu Madhav</p>
+      <div class="footer__inner">
+        <p>© <span id="year">2026</span> Vishnu Madhav Machineni · Built from scratch with HTML, CSS and JavaScript.</p>
+        <a href="#top" class="roll"><span>Back to top ↑</span></a>
+      </div>
     </div>
   </footer>
 
   <!-- project modal -->
   <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
-    <div class="modal__body" id="modal-body"></div>
+    <div class="modal__body" id="modal-body" data-lenis-prevent></div>
   </dialog>
 
   <!-- command palette -->
   <dialog class="palette" id="palette" aria-label="Command palette">
     <input id="palette-input" type="text" placeholder="Type a command or section…" aria-label="Search commands">
-    <ul id="palette-list" role="listbox"></ul>
+    <ul id="palette-list" role="listbox" aria-label="Commands" data-lenis-prevent></ul>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -310,7 +324,9 @@
 
   <noscript><p class="noscript">This site works best with JavaScript enabled. Contact: vishnumachineni03@gmail.com</p></noscript>
 
-  <script src="assets/js/data.js?v=20261121b"></script>
-  <script src="assets/js/main.js?v=20261121b"></script>
+  <!-- Lenis smooth scroll (pinned version + SRI); the site works without it -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" defer></script>
+  <script src="assets/js/data.js?v=20261202" defer></script>
+  <script src="assets/js/main.js?v=20261202" defer></script>
 </body>
 </html>
