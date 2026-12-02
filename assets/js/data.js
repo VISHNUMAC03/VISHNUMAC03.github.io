@@ -301,7 +301,7 @@ window.PORTFOLIO = {
       outcome: "Leaner fleet operations and data-backed input for route efficiency and profitability.",
       flow: ["Trip data", "S3", "Glue", "Athena", "Insights"],
       stack: ["Amazon S3", "AWS Glue", "Amazon Athena", "SQL", "Python"],
-      links: []
+      links: [] // PLACEHOLDER (Vishnu): add { label: "Code on GitHub", url: "..." } if this repo is public
     },
     {
       id: "youtube", featured: false,
@@ -317,7 +317,7 @@ window.PORTFOLIO = {
       outcome: "Actionable insights for content strategy, and hands-on experience integrating multiple AWS services.",
       flow: ["YouTube data", "S3", "Processing", "Athena", "QuickSight"],
       stack: ["AWS", "Amazon Athena", "Amazon QuickSight", "S3", "SQL"],
-      links: []
+      links: [] // PLACEHOLDER (Vishnu): add a repo or dashboard link if you have one
     },
     {
       id: "basket", featured: false,
@@ -333,7 +333,7 @@ window.PORTFOLIO = {
       outcome: "A practical case for bringing these models to SMEs, not just retailers like Amazon and Walmart.",
       flow: ["Transactions", "Itemset mining", "Benchmark", "Recommendations"],
       stack: ["Python", "Apriori", "ECLAT", "FP-Growth", "Data analysis"],
-      links: []
+      links: [] // PLACEHOLDER (Vishnu): add a paper, notebook or repo link if you have one
     }
   ],
 
